@@ -2,7 +2,9 @@
     <MainLayout>
         <HeroSection />
         <AboutSection />
+
         <MovieDetailers />
+        <NewsSection />
         <AboutGameSection />
 
         <!-- <FeaturesSection /> -->
@@ -13,6 +15,7 @@
 </template>
 
 <script setup>
+import NewsSection from '../components/landing/NewsSection.vue';
 import MainLayout from '../layouts/MainLayout.vue';
 import HeroSection from '../components/landing/HeroSection.vue';
 import MovieDetailers from '../components/landing/MovieDetailers.vue';

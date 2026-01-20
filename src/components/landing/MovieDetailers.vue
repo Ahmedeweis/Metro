@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen font-sans text-white p-4 overflow-hidden" v-if="movie">
+  <div id="cairo-metro" class="relative min-h-screen font-sans text-white p-4 overflow-hidden" v-if="movie">
     <!-- الخلفية -->
     <div class="absolute inset-0 bg-cover bg-center transition duration-300"
       :style="`background-image: ${backgroundImage}`"></div>
@@ -107,7 +107,8 @@
         </section>
         <section class="w-full max-w-4xl md:max-w-6xl mx-auto rounded-3xl p-8  shadow-lg flex flex-col md:items-start">
           <!-- Tabs -->
-          <div class="flex space-x-6 mb-5 gap-2">
+          <!-- Tabs -->
+          <div class="flex flex-wrap justify-center gap-4 mb-5">
             <button @click="activeTab = 'Shots'"
               :class="activeTab === 'Shots' ? 'bg-white text-black shadow' : 'text-white hover:bg-white hover:text-black'"
               class="px-6 py-2 rounded-full font-bold cursor-pointer transition duration-300 outline-none">
@@ -327,7 +328,7 @@ const reviews = ref([
       text: 'شكرا لرأيك و انتظر التحديث ان شاء الله هصلح في كل المشاكل و مشاكل الكود ان شاء الله'
     }
   },
-  { user: 'snowar', date: '21 days ago', text: 'a7eeh' },
+  { user: 'snowar', date: '21 days ago', text: 'Woow' },
   { user: 'L U D I C', date: '22 days ago', text: 'Beutiful' },
   { user: 'Zekos Studio', date: '22 days ago', text: 'Looks good game before I test keep going bro' },
   { user: 'youssef_botros5', date: '22 days ago', text: 'good game ya jeo according to your start keep going bro :)' },
