@@ -16,7 +16,7 @@
             </div>
 
             <!-- News Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
                 <!-- Item 1: Launch -->
                 <article
@@ -27,7 +27,7 @@
                                 class="bg-green-500/10 text-green-400 border border-green-500/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-[0_0_10px_rgba(34,197,94,0.2)]">
                                 Released
                             </span>
-                            <span class="text-gray-500 text-xs font-mono mt-1">Dec 2, 2025</span>
+                            <span class="text-white text-xs font-mono mt-1">Dec 2, 2025</span>
                         </div>
                         <h3 class="text-2xl font-display text-white mb-3 group-hover:text-green-400 transition-colors">
                             Official Launch
@@ -47,7 +47,7 @@
                                 class="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-[0_0_10px_rgba(59,130,246,0.2)]">
                                 Patch 1.1
                             </span>
-                            <span class="text-gray-500 text-xs font-mono mt-1">Jan 16, 2026</span>
+                            <span class="text-white text-xs font-mono mt-1">Jan 16, 2026</span>
                         </div>
                         <h3 class="text-2xl font-display text-white mb-3 group-hover:text-blue-400 transition-colors">
                             Improvements
@@ -69,7 +69,7 @@
                                 class="bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-[0_0_10px_rgba(234,179,8,0.2)]">
                                 In Progress
                             </span>
-                            <span class="text-gray-500 text-xs font-mono mt-1">Soon</span>
+                            <span class="text-white text-xs font-mono mt-1">Soon</span>
                         </div>
                         <h3 class="text-2xl font-display text-white mb-3 group-hover:text-yellow-400 transition-colors">
                             Map Expansion
@@ -80,12 +80,36 @@
                     </div>
                 </article>
 
+
+
+                <!-- Item 4: Hidden Project -->
+                <article
+                    class="group relative bg-zinc-900/50 border-l-4 border-purple-500 p-8 rounded-r-xl hover:bg-zinc-900/80 transition-all duration-300 hover:-translate-x-1 hover:shadow-2xl hover:shadow-purple-900/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span
+                                class="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-[0_0_10px_rgba(168,85,247,0.2)]">
+                                Concept
+                            </span>
+                            <span class="text-white text-xs font-mono mt-1">Soon</span>
+                        </div>
+                        <h3 class="text-2xl font-display text-white mb-3 group-hover:text-purple-400 transition-colors">
+                            New Game
+                        </h3>
+                        <div class="flex justify-center py-4">
+                            <img :src="kosharyPlate" alt="Empty Plate"
+                                class="w-24 h-24 object-contain opacity-50 group-hover:opacity-80 transition-opacity grayscale group-hover:grayscale-0" />
+                        </div>
+                    </div>
+                </article>
+
             </div>
         </div>
     </section>
 </template>
 
 <script setup>
+import kosharyPlate from '../../assets/imgs/empty_plate.png';
 </script>
 
 <style scoped>

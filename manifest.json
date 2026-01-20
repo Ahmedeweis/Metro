@@ -1,20 +1,20 @@
 {
-    "name": "RemoteCore Labs",
-    "short_name": "RemoteCore",
-    "description": "Transform your vision into reality with AI and custom software solutions from RemoteCore Labs.",
+    "name": "Cairo Metro Remastered",
+    "short_name": "Cairo Metro",
+    "description": "A psychological horror experience set in the depths of the Cairo Metro. Developed by Twin Verse Studio.",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#F4F7FE",
-    "theme_color": "#2563EB",
+    "background_color": "#000000",
+    "theme_color": "#dc2626",
     "orientation": "portrait",
     "icons": [
         {
-            "src": "/logo.png",
+            "src": "/logosolid.png",
             "sizes": "192x192",
             "type": "image/png"
         },
         {
-            "src": "/logo.png",
+            "src": "/logosolid.png",
             "sizes": "512x512",
             "type": "image/png"
         }
