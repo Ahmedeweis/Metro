@@ -3,6 +3,7 @@
         <HeroSection />
         <AboutSection />
         <MovieDetailers />
+        <AboutGameSection />
 
         <!-- <FeaturesSection /> -->
         <GallerySection />
@@ -15,6 +16,7 @@
 import MainLayout from '../layouts/MainLayout.vue';
 import HeroSection from '../components/landing/HeroSection.vue';
 import MovieDetailers from '../components/landing/MovieDetailers.vue';
+import AboutGameSection from '../components/landing/AboutGameSection.vue';
 import AboutSection from '../components/landing/AboutSection.vue';
 // import FeaturesSection from '../components/landing/FeaturesSection.vue';
 import GallerySection from '../components/landing/GallerySection.vue';

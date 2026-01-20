@@ -69,10 +69,23 @@
               </div>
             </div>
             <!-- Book Now Button -->
-            <button @click="goToChooseCinema"
-              class="mt-2 w-full md:w-auto bg-red-600 hover:bg-red-700 text-white font-extrabold py-3 px-8 rounded-4xl cursor-pointer shadow-xl transition">
-              download Now
-            </button>
+            <!-- Download Action -->
+            <div class="flex flex-col items-start mt-2">
+              <button @click="goToChooseCinema"
+                class="w-full md:w-auto bg-red-600 hover:bg-red-700 text-white font-extrabold py-3 px-8 rounded-full cursor-pointer shadow-xl transition-all duration-300 hover:shadow-red-900/50 hover:-translate-y-1">
+                Download Now
+              </button>
+              <div class="mt-3 flex items-center gap-2 px-2">
+                <span class="relative flex h-2 w-2">
+                  <span
+                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                </span>
+                <p class="text-gray-400 text-xs font-mono tracking-wider">V 2.0.0 <span class="text-gray-600">|</span>
+                  <span class="text-gray-300">Patch Fixes</span>
+                </p>
+              </div>
+            </div>
           </div>
           <!-- Image Section -->
           <div class="w-full md:w-1/2 flex justify-center md:justify-end p-4 rounded-3xl">
@@ -92,96 +105,168 @@
             </div>
           </div>
         </section>
-        <section class="w-full max-w-4xl md:max-w-6xl mx-auto rounded-3xl p-8 shadow-lg flex flex-col md:items-start">
+        <section class="w-full max-w-4xl md:max-w-6xl mx-auto rounded-3xl p-8  shadow-lg flex flex-col md:items-start">
           <!-- Tabs -->
-          <div
-            class="flex space-x-4 mb-8 bg-black/20 p-2 rounded-full inline-flex self-center md:self-start backdrop-blur-sm border border-white/5">
-            <button v-for="tab in ['Shots', 'Stars', 'Reviews']" :key="tab" @click="activeTab = tab" :class="[
-              'px-8 py-2 rounded-full font-bold transition-all duration-300 text-sm uppercase tracking-wider',
-              activeTab === tab
-                ? 'bg-red-600 text-white shadow-lg shadow-red-900/20 scale-105'
-                : 'text-gray-400 hover:text-white hover:bg-white/5'
-            ]">
-              {{ tab }}
+          <div class="flex space-x-6 mb-5 gap-2">
+            <button @click="activeTab = 'Shots'"
+              :class="activeTab === 'Shots' ? 'bg-white text-black shadow' : 'text-white hover:bg-white hover:text-black'"
+              class="px-6 py-2 rounded-full font-bold cursor-pointer transition duration-300 outline-none">
+              Shots
+            </button>
+
+            <button @click="activeTab = 'Requirements'"
+              :class="activeTab === 'Requirements' ? 'bg-white text-black shadow' : 'text-white hover:bg-white hover:text-black'"
+              class="px-6 py-2 rounded-full font-bold cursor-pointer transition duration-300 outline-none">
+              Requirements
+            </button>
+
+            <button @click="activeTab = 'Reviews'"
+              :class="activeTab === 'Reviews' ? 'bg-white text-black shadow' : 'text-white hover:bg-white hover:text-black'"
+              class="px-6 py-2 rounded-full font-bold cursor-pointer transition duration-300 outline-none">
+              Reviews
             </button>
           </div>
-
           <!-- Shots Grid -->
           <div v-if="activeTab === 'Shots'"
-            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-bold w-full animate-fade-in">
-            <div
-              class="rounded-xl overflow-hidden shadow-lg relative group cursor-pointer aspect-video border border-white/5 hover:border-red-500/50 transition-all duration-300"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-bold animate-fade-in">
+            <div class="rounded-xl overflow-hidden shadow-lg relative group cursor-pointer"
               @click="openVideoModal('https://www.youtube.com/embed/-ZIqojZmH4k?autoplay=1')">
               <img :src="shot1" alt="Shot 1" class="w-full h-full object-cover img-hover" />
               <!-- Play Icon Overlay -->
               <div
                 class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/10 transition">
                 <div
-                  class="bg-white/20 backdrop-blur-sm rounded-full p-3 group-hover:scale-110 transition duration-300 group-hover:bg-red-600 border border-white/20 group-hover:border-red-500">
+                  class="bg-white/20 backdrop-blur-sm rounded-full p-3 group-hover:scale-110 transition duration-300">
                   <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M8 5V19L19 12L8 5Z" class="fill-white" stroke="white" stroke-width="2"
-                      stroke-linejoin="round" />
+                    <path d="M8 5V19L19 12L8 5Z" fill="white" stroke="white" stroke-width="2" stroke-linejoin="round" />
                   </svg>
                 </div>
               </div>
             </div>
-            <div
-              class="rounded-xl overflow-hidden shadow-lg aspect-video border border-white/5 hover:border-red-500/50 transition-all duration-300"
-              @click="openImageModal(shot2)">
+            <div class="rounded-xl overflow-hidden shadow-lg" @click="openImageModal(shot2)">
               <img :src="shot2" alt="Shot 2" class="w-full h-full object-cover img-hover cursor-pointer" />
             </div>
-            <div
-              class="rounded-xl overflow-hidden shadow-lg aspect-video border border-white/5 hover:border-red-500/50 transition-all duration-300"
-              @click="openImageModal(shot3)">
+            <div class="rounded-xl overflow-hidden shadow-lg" @click="openImageModal(shot3)">
               <img :src="shot3" alt="Shot 3" class="w-full h-full object-cover img-hover cursor-pointer" />
             </div>
-            <div
-              class="rounded-xl overflow-hidden shadow-lg aspect-video border border-white/5 hover:border-red-500/50 transition-all duration-300"
-              @click="openImageModal(shot4)">
+            <div class="rounded-xl overflow-hidden shadow-lg" @click="openImageModal(shot4)">
               <img :src="shot4" alt="Shot 4" class="w-full h-full object-cover img-hover cursor-pointer" />
             </div>
           </div>
 
-          <!-- Stars (Cast) Grid -->
-          <div v-if="activeTab === 'Stars'" class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full animate-fade-in">
-            <div v-for="(actor, index) in cast" :key="index"
-              class="bg-zinc-900/50 p-6 rounded-2xl border border-white/5 flex flex-col items-center text-center hover:border-red-500/30 hover:bg-zinc-900/80 transition-all duration-300 group">
-              <div
-                class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-white/10 group-hover:border-red-500 transition-colors shadow-lg">
-                <img :src="actor.image"
-                  class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500" />
+          <!-- Requirements Content -->
+          <div v-if="activeTab === 'Requirements'" class="w-full animate-fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-white">
+              <!-- Minimum Specs -->
+              <div class="bg-[#0e0e0e] p-8 rounded-3xl border border-white/5 shadow-2xl relative overflow-hidden group">
+                <div
+                  class="absolute top-0 left-0 w-1 h-full bg-red-600/50 group-hover:bg-red-600 transition-colors duration-300">
+                </div>
+                <h3
+                  class="text-2xl font-display font-extrabold text-white mb-6 uppercase tracking-wider flex items-center gap-3">
+                  <span class="w-2 h-2 rounded-full bg-red-600"></span> Minimum
+                </h3>
+                <ul class="space-y-4 text-sm font-medium text-gray-400">
+                  <li class="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-white/5 pb-3">
+                    <span class="text-gray-500 uppercase text-xs tracking-widest mb-1 sm:mb-0">OS</span>
+                    <span class="text-white font-mono">Windows 10 64-bit</span>
+                  </li>
+                  <li class="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-white/5 pb-3">
+                    <span class="text-gray-500 uppercase text-xs tracking-widest mb-1 sm:mb-0">Processor</span>
+                    <span class="text-white font-mono">Intel Core i5-9400F / AMD Ryzen 5 3600</span>
+                  </li>
+                  <li class="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-white/5 pb-3">
+                    <span class="text-gray-500 uppercase text-xs tracking-widest mb-1 sm:mb-0">Memory</span>
+                    <span class="text-white font-mono">8 GB RAM</span>
+                  </li>
+                  <li class="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-white/5 pb-3">
+                    <span class="text-gray-500 uppercase text-xs tracking-widest mb-1 sm:mb-0">Graphics</span>
+                    <span class="text-white font-mono">GTX 1050 2GB / RX 560 2GB</span>
+                  </li>
+                  <li class="flex flex-col sm:flex-row sm:justify-between sm:items-center pt-1">
+                    <span class="text-gray-500 uppercase text-xs tracking-widest mb-1 sm:mb-0">Storage</span>
+                    <span class="text-white font-mono">1.7 GB (Download) / 4.9 GB (Installed)</span>
+                  </li>
+                </ul>
               </div>
-              <h3 class="text-white font-bold text-lg mb-1 group-hover:text-red-500 transition-colors">{{ actor.name }}
-              </h3>
-              <p class="text-gray-500 text-xs font-bold uppercase tracking-widest">{{ actor.role }}</p>
+
+              <!-- Recommended Specs -->
+              <div class="bg-[#0e0e0e] p-8 rounded-3xl border border-white/5 shadow-2xl relative overflow-hidden group">
+                <div
+                  class="absolute top-0 right-0 w-24 h-24 bg-red-600/10 blur-3xl rounded-full pointer-events-none -mr-10 -mt-10">
+                </div>
+                <h3
+                  class="text-2xl font-display font-extrabold text-red-500 mb-6 uppercase tracking-wider flex items-center gap-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                  Recommended
+                </h3>
+                <ul class="space-y-4 text-sm font-medium text-gray-400">
+                  <li class="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-white/5 pb-3">
+                    <span class="text-gray-500 uppercase text-xs tracking-widest mb-1 sm:mb-0">OS</span>
+                    <span class="text-white font-mono">Windows 11 64-bit</span>
+                  </li>
+                  <li class="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-white/5 pb-3">
+                    <span class="text-gray-500 uppercase text-xs tracking-widest mb-1 sm:mb-0">Processor</span>
+                    <span class="text-white font-mono">Intel Core i5-10400F / AMD Ryzen 5 5600</span>
+                  </li>
+                  <li class="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-white/5 pb-3">
+                    <span class="text-gray-500 uppercase text-xs tracking-widest mb-1 sm:mb-0">Memory</span>
+                    <span class="text-white font-mono">16 GB RAM</span>
+                  </li>
+                  <li class="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-white/5 pb-3">
+                    <span class="text-gray-500 uppercase text-xs tracking-widest mb-1 sm:mb-0">Graphics</span>
+                    <span class="text-white font-mono">NVIDIA GTX 1650 / AMD RX 5500 XT 8GB</span>
+                  </li>
+                  <li class="flex flex-col sm:flex-row sm:justify-between sm:items-center pt-1">
+                    <span class="text-gray-500 uppercase text-xs tracking-widest mb-1 sm:mb-0">Storage</span>
+                    <span class="text-white font-mono">1.7 GB (Download) / 4.9 GB (Installed)</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
 
-          <!-- Reviews List -->
-          <div v-if="activeTab === 'Reviews'" class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full animate-fade-in">
-            <div v-for="(review, index) in reviews" :key="index"
-              class="bg-zinc-900/50 p-6 rounded-2xl border border-white/5 hover:border-red-500/30 transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <div class="flex items-center space-x-3">
+          <!-- Reviews Content -->
+          <div v-if="activeTab === 'Reviews'" class="w-full animate-fade-in">
+            <div class="grid grid-cols-1 gap-4">
+              <div v-for="(review, index) in reviews" :key="index"
+                class="bg-white/5 p-5 rounded-2xl border border-white/10">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-3">
                     <div
-                      class="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center text-white font-bold">
-                      {{ review.user.charAt(0) }}
-                    </div>
+                      class="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center font-bold text-white">{{
+                        review.user.charAt(0) }}</div>
                     <div>
-                      <h4 class="text-white font-bold">{{ review.user }}</h4>
-                      <div class="flex text-yellow-500 text-xs">
-                        <span v-for="i in 5" :key="i">{{ i <= review.rating ? '★' : '☆' }}</span>
-                      </div>
+                      <h4 class="font-bold text-white">{{ review.user }}</h4>
+                      <div class="text-yellow-500 text-xs">★★★★★</div>
                     </div>
                   </div>
                   <span class="text-gray-500 text-xs">{{ review.date }}</span>
                 </div>
-                <p class="text-gray-300 text-sm leading-relaxed">"{{ review.text }}"</p>
+                <p class="text-gray-300 text-sm leading-relaxed">{{ review.text }}</p>
+                <!-- Developer Reply -->
+                <div v-if="review.reply"
+                  class="mt-4 ml-4 pl-4 border-l-2 border-red-500/30 bg-white/5 p-3 rounded-r-xl">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="text-red-500 font-bold text-xs uppercase tracking-wider flex items-center gap-1">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                          d="M7.707 3.293a1 1 0 010 1.414L5.414 7H11a7 7 0 017 7v2a1 1 0 11-2 0v-2a5 5 0 00-5-5H5.414l2.293 2.293a1 1 0 11-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                          clip-rule="evenodd" />
+                      </svg>
+                      {{ review.reply.user }}
+                    </span>
+                    <span class="text-gray-600 text-xs">{{ review.reply.date }}</span>
+                  </div>
+                  <p class="text-gray-400 text-xs">{{ review.reply.text }}</p>
+                </div>
               </div>
             </div>
           </div>
-
         </section>
       </div>
     </div>
@@ -228,32 +313,41 @@ const movie = ref(null);
 const BASE_IMG_URL = "https://image.tmdb.org/t/p/original";
 import posterImg from "../../assets/imgs/poster.png";
 
+
 const activeTab = ref('Shots');
 
-// Dummy Data
-const cast = ref([
-  { name: 'Yousef Kamal', role: 'Director', image: shot1 },
-  { name: 'Sarah Ahmed', role: 'Lead Artist', image: shot3 },
-  { name: 'Mohamed Ali', role: 'Sound Design', image: shot4 },
-  { name: 'Omar Khaled', role: 'Level Design', image: shot2 },
-]);
-
 const reviews = ref([
-  { user: 'Ahmed Gamer', rating: 5, text: 'The atmosphere is incredible! Truly terrifying.', date: '2 days ago' },
-  { user: 'Nour Tech', rating: 4, text: 'Great graphics, but some puzzles are really hard.', date: '1 week ago' },
-  { user: 'Metro Fan', rating: 5, text: 'Best representation of Cairo Metro I have ever seen.', date: '3 weeks ago' },
-  { user: 'HorrorLover', rating: 5, text: 'Scarier than I expected! 10/10.', date: '1 month ago' },
+  {
+    user: 'EslaDo',
+    date: '20 days ago',
+    text: 'اللعبه رائعه جدا استمر يا اخي وانا استمتعت باللعبه جدا وعلي فكره الباسورد هو 4821 واستمر وان شاء الله منتظرين الجديد يا يوسف',
+    reply: {
+      user: 'Twin Verse',
+      date: '20 days ago',
+      text: 'شكرا لرأيك و انتظر التحديث ان شاء الله هصلح في كل المشاكل و مشاكل الكود ان شاء الله'
+    }
+  },
+  { user: 'snowar', date: '21 days ago', text: 'a7eeh' },
+  { user: 'L U D I C', date: '22 days ago', text: 'Beutiful' },
+  { user: 'Zekos Studio', date: '22 days ago', text: 'Looks good game before I test keep going bro' },
+  { user: 'youssef_botros5', date: '22 days ago', text: 'good game ya jeo according to your start keep going bro :)' },
+  {
+    user: 'ExtremeCakeSpecialist',
+    date: '22 days ago',
+    text: 'HA IS TH PASSWORD ?',
+    reply: {
+      user: 'Twin Verse',
+      date: '20 days ago',
+      text: '4821 عقبال ما اصلح المشكله ان شاء الله'
+    }
+  },
+  { user: 'mahmodrasme', date: '22 days ago', text: 'Great job 👏 Metro Cairo looks really promising. Proud to see an Egyptian developer creating a game from scratch. Keep going! 🔥' },
+  { user: 'Bassel_7', date: '47 days ago', text: 'Insane game 🍿' }
 ]);
 
 const goToChooseCinema = () => {
   if (movie.value?.id) {
-    router.push({
-      path: '/chooseCinma',
-      query: {
-        movieId: movie.value.id,
-        movieTitle: movie.value.title // اسم الفيلم
-      }
-    });
+    window.location.href = 'https://drive.usercontent.google.com/download?id=1spPjVM34NqOtqxQ8bNmlJnwqHA-VOcTX&export=download&authuser=0';
   } else {
     console.error("❌ Movie ID is missing!");
   }
