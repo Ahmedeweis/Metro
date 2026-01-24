@@ -21,7 +21,7 @@
                 Independent game studio inspired by the infinite possibilities of parallel universes
             </p>
 
-            <a href="#learn"
+            <a href="#cairo-metro"
                 class="px-10 py-3 border border-white text-white font-bold uppercase text-sm tracking-widest hover:text-red-500 hover:border-red-500 transition-colors duration-300">
                 Discover More
             </a>

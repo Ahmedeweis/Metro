@@ -9,10 +9,10 @@
     <header class="fixed top-0 w-full z-40 transition-all duration-300 pt-4 px-4 md:pt-8 md:px-12">
       <div class="flex items-center justify-between flex-row">
         <router-link to="/"
-          class="group flex items-center gap-2 border border-white/10 p-2 rounded-xl transition-all shadow-xl bg-black/90 backdrop-blur-md">
-          <img src="/logosolid.png" alt="Logo" class="w-8 sm:w-10 md:w-12">
+          class="group flex items-center gap-1.5 md:gap-2 border border-white/10 p-1 md:p-2 rounded-xl transition-all shadow-xl bg-black/90 backdrop-blur-md">
+          <img src="/logosolid.png" alt="Logo" class="w-6 sm:w-10 md:w-12">
           <h1
-            class="font-display text-lg sm:text-2xl md:text-4xl font-extrabold text-white tracking-wide drop-shadow-md">
+            class="font-display text-sm sm:text-2xl md:text-4xl font-extrabold text-white tracking-wide drop-shadow-md">
             winverse Studio
           </h1>
         </router-link>
