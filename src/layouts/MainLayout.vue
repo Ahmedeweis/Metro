@@ -10,8 +10,9 @@
       <div class="flex items-center justify-between flex-row">
         <router-link to="/"
           class="group flex items-center gap-2 border border-white/10 p-2 rounded-xl transition-all shadow-xl bg-black/90 backdrop-blur-md">
-          <img src="/logosolid.png" alt="Logo" class="w-10 md:w-12">
-          <h1 class="font-display text-2xl md:text-4xl font-extrabold text-white tracking-wide drop-shadow-md">
+          <img src="/logosolid.png" alt="Logo" class="w-8 sm:w-10 md:w-12">
+          <h1
+            class="font-display text-lg sm:text-2xl md:text-4xl font-extrabold text-white tracking-wide drop-shadow-md">
             winverse Studio
           </h1>
         </router-link>
