@@ -1,7 +1,7 @@
 {
-    "name": "Cairo Metro Remastered",
-    "short_name": "Cairo Metro",
-    "description": "A psychological horror experience set in the depths of the Cairo Metro. Developed by Twin Verse Studio.",
+    "name": "Twin Verse Studio",
+    "short_name": "Twin Verse",
+    "description": "Architects of the digital abyss. Independent game development studio creating immersive worlds.",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#000000",
