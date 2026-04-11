@@ -82,24 +82,24 @@
 
 
 
-                <!-- Item 4: Hidden Project -->
+                <!-- Item 4: Koshary Simulator Launch -->
                 <article
-                    class="group relative bg-zinc-900/50 border-l-4 border-purple-500 p-8 rounded-r-xl hover:bg-zinc-900/80 transition-all duration-300 hover:-translate-x-1 hover:shadow-2xl hover:shadow-purple-900/10 flex flex-col justify-between">
+                    @click="selectKoshary"
+                    class="group relative bg-zinc-900/50 border-l-4 border-orange-500 p-8 rounded-r-xl hover:bg-zinc-900/80 transition-all duration-300 hover:-translate-x-1 hover:shadow-2xl hover:shadow-orange-900/10 flex flex-col justify-between cursor-pointer">
                     <div>
                         <div class="flex justify-between items-start mb-6">
                             <span
-                                class="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-[0_0_10px_rgba(168,85,247,0.2)]">
-                                Concept
+                                class="bg-orange-500/10 text-orange-400 border border-orange-500/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-[0_0_10px_rgba(249,115,22,0.2)]">
+                                Released
                             </span>
-                            <span class="text-white text-xs font-mono mt-1">Soon</span>
+                            <span class="text-white text-xs font-mono mt-1">April 11, 2026</span>
                         </div>
-                        <h3 class="text-2xl font-display text-white mb-3 group-hover:text-purple-400 transition-colors">
-                            New Game
+                        <h3 class="text-2xl font-display text-white mb-3 group-hover:text-orange-400 transition-colors">
+                            Koshary Simulator
                         </h3>
-                        <div class="flex justify-center py-4">
-                            <img :src="kosharyPlate" alt="Empty Plate"
-                                class="w-24 h-24 object-contain opacity-50 group-hover:opacity-80 transition-opacity grayscale group-hover:grayscale-0" />
-                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Run your own Egyptian street food empire! Koshary Simulator is now available on Itch.io.
+                        </p>
                     </div>
                 </article>
 
@@ -110,6 +110,15 @@
 
 <script setup>
 import kosharyPlate from '../../assets/imgs/empty_plate.png';
+const emit = defineEmits(['selectGame']);
+
+const selectKoshary = () => {
+    emit('selectGame', 1);
+    const element = document.getElementById('cairo-metro');
+    if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+    }
+};
 </script>
 
 <style scoped>

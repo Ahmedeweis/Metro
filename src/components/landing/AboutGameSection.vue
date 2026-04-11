@@ -2,7 +2,7 @@
     <section class="py-24 relative border-t border-white/5 overflow-hidden">
         <!-- Main Background Image -->
         <div class="absolute inset-0 z-0">
-            <img :src="mainBg" alt="Background" class="w-full h-full object-cover opacity-30" />
+            <img :src="mainBg" alt="" class="w-full h-full object-cover opacity-30" />
             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/50"></div>
         </div>
 

@@ -2,7 +2,8 @@
     <section class="relative h-screen flex items-center justify-center overflow-hidden">
         <!-- Background Image -->
         <div class="absolute inset-0 z-0">
-            <img src="../../assets/imgs/herobg.jpg" alt="Background" class="w-full h-full object-cover" />
+            <img src="../../assets/imgs/herobg.jpg" alt="Background" class="w-full h-full object-cover"
+                fetchpriority="high" loading="eager" />
             <!-- Dark overlay gradient as seen in reference -->
             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-black/60"></div>
             <div class="absolute inset-0 bg-black/30"></div>
